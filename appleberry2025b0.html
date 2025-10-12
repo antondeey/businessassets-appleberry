@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appleberry Mental Health - Your Journey to Wellness</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #ffffff;
+            color: #2d2d2d;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(155, 124, 184, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(155, 124, 184, 0.6); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes rotateIn {
+            from {
+                opacity: 0;
+                transform: rotate(-10deg) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: rotate(0deg) scale(1);
+            }
+        }
+
+        @keyframes dashMove {
+            0% {
+                stroke-dashoffset: 100;
+            }
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes pathGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 5px rgba(155, 124, 184, 0.3));
+            }
+            50% {
+                filter: drop-shadow(0 0 15px rgba(155, 124, 184, 0.6));
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 30% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            75% {
+                background-position: 70% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #9b7cb8;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(45, 45, 45, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #9b7cb8;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #9b7cb8, #5fb3d4);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #9b7cb8, #5fb3d4);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(155, 124, 184, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at center, rgba(155, 124, 184, 0.05) 0%, rgba(255, 255, 255, 1) 70%);
+            position: relative;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-content {
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #2d2d2d, #9b7cb8, #5fb3d4, #2d2d2d, #9b7cb8);
+            background-size: 400% 400%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            animation: gradientShift 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(45, 45, 45, 0.7);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #9b7cb8, #5fb3d4);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(155, 124, 184, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #2d2d2d;
+            padding: 1.2rem 2.5rem;
+            border: 2px solid rgba(45, 45, 45, 0.2);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(155, 124, 184, 0.1);
+            border-color: #9b7cb8;
+            transform: translateY(-3px);
+        }
+
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-1 {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-2 {
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .floating-3 {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .floating-4 {
+            top: 40%;
+            right: 5%;
+            animation-delay: 1s;
+        }
+
+        .floating-5 {
+            bottom: 40%;
+            right: 25%;
+            animation-delay: 3s;
+        }
+
+        .floating-6 {
+            top: 15%;
+            right: 30%;
+            animation-delay: 5s;
+        }
+
+        .floating-7 {
+            bottom: 15%;
+            left: 40%;
+            animation-delay: 1.5s;
+        }
+
+        .floating-8 {
+            top: 70%;
+            left: 5%;
+            animation-delay: 4.5s;
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .section-header {
+            position: relative;
+        }
+
+        .section-header .path-line-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 80px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .chapter-path-1 {
+            animation: dashMove1 6s ease-in-out infinite;
+        }
+
+        .chapter-path-2 {
+            animation: dashMove2 5s ease-in-out infinite reverse;
+        }
+
+        .chapter-path-3 {
+            animation: dashMove3 7s ease-in-out infinite;
+        }
+
+        .chapter-path-4 {
+            animation: dashMove4 4s ease-in-out infinite reverse;
+        }
+
+        .chapter-path-5 {
+            animation: dashMove5 8s ease-in-out infinite;
+        }
+
+        @keyframes dashMove1 {
+            0% { stroke-dashoffset: 0; }
+            50% { stroke-dashoffset: 40; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes dashMove2 {
+            0% { stroke-dashoffset: 0; }
+            25% { stroke-dashoffset: 20; }
+            75% { stroke-dashoffset: -20; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes dashMove3 {
+            0% { stroke-dashoffset: 0; }
+            33% { stroke-dashoffset: 30; }
+            66% { stroke-dashoffset: -15; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes dashMove4 {
+            0% { stroke-dashoffset: 0; }
+            50% { stroke-dashoffset: 25; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes dashMove5 {
+            0% { stroke-dashoffset: 0; }
+            20% { stroke-dashoffset: 35; }
+            40% { stroke-dashoffset: 10; }
+            60% { stroke-dashoffset: -25; }
+            80% { stroke-dashoffset: 15; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #2d2d2d, #9b7cb8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: rgba(45, 45, 45, 0.6);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Journey Steps */
+        .journey-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin: 4rem 0;
+            position: relative;
+        }
+
+        .path-connector {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .path-line {
+            stroke: #9b7cb8;
+            stroke-width: 6;
+            stroke-dasharray: 10, 5;
+            fill: none;
+            animation: dashMove 3s linear infinite, pathGlow 4s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        .section-path {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .section-path.top {
+            top: -50px;
+        }
+
+        .section-path.bottom {
+            bottom: -50px;
+        }
+
+        .journey-card {
+            background: linear-gradient(135deg, rgba(155, 124, 184, 0.05), rgba(95, 179, 212, 0.03));
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .journey-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #9b7cb8, #5fb3d4);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .journey-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .journey-card:hover {
+            transform: translateY(-10px);
+            background: linear-gradient(135deg, rgba(155, 124, 184, 0.1), rgba(95, 179, 212, 0.08));
+            border-color: rgba(155, 124, 184, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .journey-icon {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .journey-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #9b7cb8;
+        }
+
+        .journey-card p {
+            color: rgba(45, 45, 45, 0.7);
+            line-height: 1.7;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .service-card {
+            background: rgba(248, 244, 255, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-card:hover {
+            background: rgba(155, 124, 184, 0.1);
+            border-color: rgba(155, 124, 184, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #5fb3d4;
+        }
+
+        .service-card p {
+            color: rgba(45, 45, 45, 0.7);
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            margin: 4rem 0;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: #9b7cb8;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: rgba(45, 45, 45, 0.7);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .about-visual {
+            position: relative;
+            text-align: center;
+        }
+
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(155, 124, 184, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: glow 4s ease-in-out infinite;
+        }
+
+        .logo-large {
+            font-size: 8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(155, 124, 184, 0.05), rgba(95, 179, 212, 0.03));
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 24px;
+            padding: 4rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            color: #9b7cb8;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            color: #2d2d2d;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #5fb3d4;
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 0 0 3px rgba(95, 179, 212, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(45, 45, 45, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, rgba(155, 124, 184, 0.1), rgba(10, 10, 10, 1));
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4rem 2rem 2rem;
+            margin-top: 8rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: #9b7cb8;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #5fb3d4;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero {
+                padding: 6rem 1rem 4rem;
+            }
+
+            .hero-container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 2rem 1rem;
+            }
+
+            .contact-container {
+                padding: 2rem;
+            }
+
+            .awareness-grid {
+                grid-template-columns: 1fr !important;
+                gap: 2rem !important;
+                text-align: center !important;
+            }
+
+            .awareness-text {
+                text-align: left !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/Appleberry_Working%20File_6%20Icon.png" alt="Appleberry Mental Health" style="width: 40px; height: 40px; border-radius: 8px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <span style="display: none;">🍎</span>
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/Appleberry_Working%20File_7%20text%20logo.png" alt="Appleberry Mental Health" style="height: 32px; margin-left: 0.5rem;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <span style="display: none;">Appleberry</span>
+                <span style="margin-left: 0.3rem; font-weight: 700; color: #5fb3d4; font-size: 1.1rem;">mental health</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#awareness">Recognize</a>
+                <a href="#services">Equip</a>
+                <a href="#about">Implement</a>
+                <a href="#growing">Flourish</a>
+                <a href="#sustaining">Thrive</a>
+                <a href="#contact" class="cta-button">Let's Talk</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="floating-element floating-1">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-smile.png" alt="" style="width: 60px; height: 60px; opacity: 0.7;" onerror="this.style.display='none';">
+        </div>
+        <div class="floating-element floating-2">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-heart.png" alt="" style="width: 80px; height: 80px; opacity: 0.6;" onerror="this.style.display='none';">
+        </div>
+        <div class="floating-element floating-3">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-dimples.png" alt="" style="width: 50px; height: 50px; opacity: 0.8;" onerror="this.style.display='none';">
+        </div>
+        <div class="floating-element floating-4">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-chat.png" alt="" style="width: 70px; height: 70px; opacity: 0.5;" onerror="this.style.display='none';">
+        </div>
+        <div class="floating-element floating-5">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-smirk.png" alt="" style="width: 45px; height: 45px; opacity: 0.7;" onerror="this.style.display='none';">
+        </div>
+        <div class="floating-element floating-6">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-smile.png" alt="" style="width: 55px; height: 55px; opacity: 0.6;" onerror="this.style.display='none';">
+        </div>
+        <div class="floating-element floating-7">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-heart.png" alt="" style="width: 65px; height: 65px; opacity: 0.5;" onerror="this.style.display='none';">
+        </div>
+        <div class="floating-element floating-8">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-dimples.png" alt="" style="width: 40px; height: 40px; opacity: 0.8;" onerror="this.style.display='none';">
+        </div>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <div style="position: relative;">
+                    <h1>Kumusta?</h1>
+                    
+                    <!-- Animated path line as background -->
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.25; pointer-events: none; z-index: -1; width: 100vw;">
+                        <svg width="100%" height="200" viewBox="0 0 1400 200" preserveAspectRatio="none">
+                            <path class="path-line" d="M0,100 Q100,40 200,120 Q300,160 400,80 Q500,30 600,140 Q700,170 800,60 Q900,20 1000,130 Q1100,180 1200,70 Q1300,40 1400,110" stroke-dasharray="20, 8" stroke-width="8" />
+                        </svg>
+                    </div>
+                </div>
+                
+                <p style="font-size: 1.4rem; font-weight: 600; margin-bottom: 1.5rem;">Your bottom line is talking. Are you listening?</p>
+                <p>The cost of "I'm okay" is higher than you think = <span id="animatedText" style="display: inline-block; min-width: 150px; padding: 0.3rem 0.8rem; background: linear-gradient(135deg, rgba(155, 124, 184, 0.1), rgba(95, 179, 212, 0.1)); border: 1px solid rgba(155, 124, 184, 0.3); border-radius: 8px; font-weight: 600; color: #9b7cb8; transition: all 0.5s ease;">Burnout</span>.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">Start the Conversation</a>
+                    <a href="#awareness" class="btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awareness Section -->
+    <section id="awareness" class="section" style="position: relative;">
+        <div class="section-header">
+            <div class="path-line-container">
+                <svg width="100%" height="80" viewBox="0 0 1400 80" preserveAspectRatio="none">
+                    <path class="chapter-path-1" d="M0,40 Q350,10 700,40 T1400,40" stroke="#9b7cb8" stroke-width="4" fill="none" stroke-dasharray="20,10" opacity="0.6"/>
+                </svg>
+            </div>
+            <p style="font-size: 0.9rem; color: #9b7cb8; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.1rem;">Chapter One</p>
+            <h2 style="margin-bottom: 0.5rem;">Awareness matters.</h2>
+            <p>Every culture of care begins with awareness.</p>
+        </div>
+        
+
+        
+        <div class="awareness-grid" style="display: grid; grid-template-columns: 1fr 300px; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto 4rem;">
+            <div class="awareness-text" style="text-align: left;">
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    Every workplace has its quiet stories — the tired smiles, the unread messages, the voices that sound a little less alive after each shift.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    Sometimes, it's not about performance metrics. It's about people trying to keep up while feeling unseen.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    At Appleberry Mental Health, we help organizations take that first important step: noticing.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    Because awareness is where understanding begins — and understanding is where care starts to grow.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.7; color: rgba(45, 45, 45, 0.7);">
+                    We work with companies who are ready to look closer, listen deeper, and begin building a healthier environment for their teams.
+                </p>
+            </div>
+            <div style="text-align: center; position: relative; width: 300px; height: 300px;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-dimples.png" alt="Awareness illustration" style="width: 200px; height: 200px; border-radius: 50%; box-shadow: 0 10px 40px rgba(155, 124, 184, 0.3); animation: float 6s ease-in-out infinite; position: absolute; top: 0; left: 0; z-index: 2;" onerror="this.style.display='none';">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-smile.png" alt="Support illustration" style="width: 180px; height: 180px; border-radius: 50%; box-shadow: 0 8px 30px rgba(95, 179, 212, 0.3); animation: float 6s ease-in-out infinite 1s; position: absolute; bottom: 0; right: 0; z-index: 1;" onerror="this.style.display='none';">
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, rgba(155, 124, 184, 0.05), rgba(95, 179, 212, 0.03)); border-radius: 20px; padding: 3rem; margin: 4rem 0; position: relative; overflow: hidden;">
+            <!-- Floating brand elements -->
+            <div class="floating-element" style="position: absolute; top: 10%; left: 5%; animation: float 8s ease-in-out infinite;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-smile.png" alt="" style="width: 40px; height: 40px; opacity: 0.4;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; top: 20%; right: 8%; animation: float 7s ease-in-out infinite 1s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-heart.png" alt="" style="width: 35px; height: 35px; opacity: 0.3;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; bottom: 15%; left: 10%; animation: float 6s ease-in-out infinite 2s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-dimples.png" alt="" style="width: 30px; height: 30px; opacity: 0.5;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; bottom: 25%; right: 12%; animation: float 9s ease-in-out infinite 0.5s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-chat.png" alt="" style="width: 45px; height: 45px; opacity: 0.4;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; top: 60%; left: 85%; animation: float 5s ease-in-out infinite 3s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-smirk.png" alt="" style="width: 25px; height: 25px; opacity: 0.6;" onerror="this.style.display='none';">
+            </div>
+            
+            <h3 style="color: #9b7cb8; font-size: 1.5rem; margin-bottom: 2rem; text-align: center; position: relative; z-index: 2;">How Appleberry Mental Health can support you at this stage:</h3>
+            <ul style="list-style: none; padding: 0; max-width: 600px; margin: 0 auto; position: relative; z-index: 2;">
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Mental Health Awareness Talks & Campaigns
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Employee Pulse Surveys and Culture Assessments
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Leadership Orientation on the Mental Health Act (RA 11036)
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Foundational Workshops on Stress Management and Emotional Resilience
+                </li>
+            </ul>
+            <div style="text-align: center; margin-top: 2.5rem;">
+                <a href="#contact" class="btn-primary">Start the Conversation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Finding Words Section -->
+    <section id="services" class="section" style="position: relative;">
+        <div class="section-header">
+            <div class="path-line-container">
+                <svg width="100%" height="80" viewBox="0 0 1400 80" preserveAspectRatio="none">
+                    <path class="chapter-path-2" d="M0,50 C200,20 400,60 600,30 C800,10 1000,50 1200,25 Q1300,20 1400,35" stroke="#5fb3d4" stroke-width="3" fill="none" stroke-dasharray="15,8" opacity="0.7"/>
+                </svg>
+            </div>
+            <p style="font-size: 0.9rem; color: #9b7cb8; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.1rem;">Chapter Two</p>
+            <h2 style="margin-bottom: 0.5rem;">Finding the Words</h2>
+            <p>When your leaders want to help — but don't know how.</p>
+        </div>
+        
+
+        
+        <div class="awareness-grid" style="display: grid; grid-template-columns: 300px 1fr; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto 4rem;">
+            <div style="text-align: center; position: relative; width: 300px; height: 300px;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-dimples.png" alt="Finding words illustration" style="width: 200px; height: 200px; border-radius: 50%; box-shadow: 0 10px 40px rgba(155, 124, 184, 0.3); animation: float 6s ease-in-out infinite; position: absolute; top: 0; left: 0; z-index: 2;" onerror="this.style.display='none';">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-smile.png" alt="Support illustration" style="width: 180px; height: 180px; border-radius: 50%; box-shadow: 0 8px 30px rgba(95, 179, 212, 0.3); animation: float 6s ease-in-out infinite 1s; position: absolute; bottom: 0; right: 0; z-index: 1;" onerror="this.style.display='none';">
+            </div>
+            <div class="awareness-text" style="text-align: left;">
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    Intentions matter. But in the workplace, good intentions alone aren't enough.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    Many leaders want to support their teams but struggle to find the right words — afraid to say the wrong thing, or unsure where the line between care and compliance begins.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    That's where we come in.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    Appleberry Mental Health helps leaders, HR professionals, and managers speak with empathy and respond with structure.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    We teach the language of support — one that balances compassion with accountability.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.7; color: rgba(45, 45, 45, 0.7);">
+                    Because when people feel heard and safe, real conversations begin — and that's where healing grows.
+                </p>
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, rgba(155, 124, 184, 0.05), rgba(95, 179, 212, 0.03)); border-radius: 20px; padding: 3rem; margin: 4rem 0; position: relative; overflow: hidden;">
+            <!-- Floating brand elements -->
+            <div class="floating-element" style="position: absolute; top: 10%; left: 5%; animation: float 8s ease-in-out infinite;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-smile.png" alt="" style="width: 40px; height: 40px; opacity: 0.4;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; top: 20%; right: 8%; animation: float 7s ease-in-out infinite 1s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-heart.png" alt="" style="width: 35px; height: 35px; opacity: 0.3;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; bottom: 15%; left: 10%; animation: float 6s ease-in-out infinite 2s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-dimples.png" alt="" style="width: 30px; height: 30px; opacity: 0.5;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; bottom: 25%; right: 12%; animation: float 9s ease-in-out infinite 0.5s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-chat.png" alt="" style="width: 45px; height: 45px; opacity: 0.4;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; top: 60%; left: 85%; animation: float 5s ease-in-out infinite 3s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-smirk.png" alt="" style="width: 25px; height: 25px; opacity: 0.6;" onerror="this.style.display='none';">
+            </div>
+            
+            <h3 style="color: #9b7cb8; font-size: 1.5rem; margin-bottom: 2rem; text-align: center; position: relative; z-index: 2;">How Appleberry Mental Health can support you at this stage:</h3>
+            <ul style="list-style: none; padding: 0; max-width: 600px; margin: 0 auto; position: relative; z-index: 2;">
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Psychological First Aid Training (for HR, Managers, and Team Leads)
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Building Psychologically Safe Teams Workshop
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Emotional Intelligence Coaching for Leaders
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Customized training
+                </li>
+            </ul>
+            <div style="text-align: center; margin-top: 2.5rem;">
+                <p style="font-style: italic; color: #9b7cb8; margin-bottom: 1.5rem;">Because care shouldn't stop at "Are you okay?"</p>
+                <a href="#contact" class="btn-primary">Empower your Leaders</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Taking Action Section -->
+    <section id="about" class="section" style="position: relative;">
+        <div class="section-header">
+            <div class="path-line-container">
+                <svg width="100%" height="80" viewBox="0 0 1400 80" preserveAspectRatio="none">
+                    <path class="chapter-path-3" d="M0,35 Q100,60 200,35 Q300,10 400,35 Q500,60 600,35 Q700,10 800,35 Q900,60 1000,35 Q1100,10 1200,35 Q1300,60 1400,35" stroke="#9b7cb8" stroke-width="5" fill="none" stroke-dasharray="25,5" opacity="0.5"/>
+                </svg>
+            </div>
+            <p style="font-size: 0.9rem; color: #9b7cb8; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.1rem;">Chapter Three</p>
+            <h2 style="margin-bottom: 0.5rem;">Taking Action</h2>
+            <p>Let's make mental health more than a conversation.</p>
+        </div>
+        
+
+        
+        <div class="awareness-grid" style="display: grid; grid-template-columns: 1fr 300px; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto 4rem;">
+            <div class="awareness-text" style="text-align: left;">
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    You've started the dialogue. Your leaders are listening. Your people are opening up.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    Now it's time to build something that lasts.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    At Appleberry Mental Health, we help organizations move from awareness to action — transforming good intentions into clear programs, measurable systems, and a culture that sustains well-being.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    We work alongside your HR, leadership, and wellness teams to design structures that protect, empower, and support employees every day — not just during Mental Health Week.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.7; color: rgba(45, 45, 45, 0.7);">
+                    Because real impact begins when care becomes part of how you work.
+                </p>
+            </div>
+            <div style="text-align: center; position: relative; width: 300px; height: 300px;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-dimples.png" alt="Taking action illustration" style="width: 200px; height: 200px; border-radius: 50%; box-shadow: 0 10px 40px rgba(155, 124, 184, 0.3); animation: float 6s ease-in-out infinite; position: absolute; top: 0; left: 0; z-index: 2;" onerror="this.style.display='none';">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-smile.png" alt="Support illustration" style="width: 180px; height: 180px; border-radius: 50%; box-shadow: 0 8px 30px rgba(95, 179, 212, 0.3); animation: float 6s ease-in-out infinite 1s; position: absolute; bottom: 0; right: 0; z-index: 1;" onerror="this.style.display='none';">
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, rgba(155, 124, 184, 0.05), rgba(95, 179, 212, 0.03)); border-radius: 20px; padding: 3rem; margin: 4rem 0; position: relative; overflow: hidden;">
+            <!-- Floating brand elements -->
+            <div class="floating-element" style="position: absolute; top: 10%; left: 5%; animation: float 8s ease-in-out infinite;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-smile.png" alt="" style="width: 40px; height: 40px; opacity: 0.4;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; top: 20%; right: 8%; animation: float 7s ease-in-out infinite 1s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-heart.png" alt="" style="width: 35px; height: 35px; opacity: 0.3;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; bottom: 15%; left: 10%; animation: float 6s ease-in-out infinite 2s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-dimples.png" alt="" style="width: 30px; height: 30px; opacity: 0.5;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; bottom: 25%; right: 12%; animation: float 9s ease-in-out infinite 0.5s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-chat.png" alt="" style="width: 45px; height: 45px; opacity: 0.4;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; top: 60%; left: 85%; animation: float 5s ease-in-out infinite 3s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-smirk.png" alt="" style="width: 25px; height: 25px; opacity: 0.6;" onerror="this.style.display='none';">
+            </div>
+            
+            <h3 style="color: #9b7cb8; font-size: 1.5rem; margin-bottom: 2rem; text-align: center; position: relative; z-index: 2;">How Appleberry Mental Health can support you at this stage:</h3>
+            <ul style="list-style: none; padding: 0; max-width: 700px; margin: 0 auto; position: relative; z-index: 2;">
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Workplace Mental Health Program Design and Implementation
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Policy Development and Compliance Alignment (RA 11036)
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Employee Support Systems & Wellness Frameworks
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Mental Health Month & Awareness Campaign Planning
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Custom training and employee engagement programs
+                </li>
+            </ul>
+            <div style="text-align: center; margin-top: 2.5rem;">
+                <p style="font-style: italic; color: #9b7cb8; margin-bottom: 1.5rem;">Because real support isn't a statement — it's a system.</p>
+                <a href="#contact" class="btn-primary">Nurture a Thriving Culture</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Growing Together Section -->
+    <section id="growing" class="section" style="position: relative;">
+        <div class="section-header">
+            <div class="path-line-container">
+                <svg width="100%" height="80" viewBox="0 0 1400 80" preserveAspectRatio="none">
+                    <path class="chapter-path-4" d="M0,20 C150,70 250,10 400,55 C550,15 650,65 800,25 C950,70 1050,15 1200,60 C1300,30 1350,45 1400,40" stroke="#5fb3d4" stroke-width="6" fill="none" stroke-dasharray="12,15" opacity="0.6"/>
+                </svg>
+            </div>
+            <p style="font-size: 0.9rem; color: #9b7cb8; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.1rem;">Chapter Four</p>
+            <h2>Growing Together</h2>
+            <p>Growth begins when people feel safe to become themselves.</p>
+        </div>
+        
+
+        
+        <div class="awareness-grid" style="display: grid; grid-template-columns: 300px 1fr; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto 4rem;">
+            <div style="text-align: center; position: relative; width: 300px; height: 300px;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-dimples.png" alt="Growing together illustration" style="width: 200px; height: 200px; border-radius: 50%; box-shadow: 0 10px 40px rgba(155, 124, 184, 0.3); animation: float 6s ease-in-out infinite; position: absolute; top: 0; left: 0; z-index: 2;" onerror="this.style.display='none';">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-smile.png" alt="Support illustration" style="width: 180px; height: 180px; border-radius: 50%; box-shadow: 0 8px 30px rgba(95, 179, 212, 0.3); animation: float 6s ease-in-out infinite 1s; position: absolute; bottom: 0; right: 0; z-index: 1;" onerror="this.style.display='none';">
+            </div>
+            <div class="awareness-text" style="text-align: left;">
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    When the workplace becomes a space of understanding, something powerful happens — people begin to grow.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    Leaders start leading with empathy. Teams communicate more openly. Individuals rediscover purpose.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    This is where awareness and systems evolve into transformation.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    At Appleberry Mental Health, we nurture that growth through coaching and continuous learning, helping individuals and organizations develop the emotional intelligence, confidence, and compassion needed to sustain well-being at work.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.7; color: rgba(45, 45, 45, 0.7);">
+                    Because mental health isn't just about managing what's wrong — it's about growing what's right.
+                </p>
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, rgba(155, 124, 184, 0.05), rgba(95, 179, 212, 0.03)); border-radius: 20px; padding: 3rem; margin: 4rem 0; position: relative; overflow: hidden;">
+            <!-- Floating brand elements -->
+            <div class="floating-element" style="position: absolute; top: 10%; left: 5%; animation: float 8s ease-in-out infinite;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-smile.png" alt="" style="width: 40px; height: 40px; opacity: 0.4;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; top: 20%; right: 8%; animation: float 7s ease-in-out infinite 1s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-heart.png" alt="" style="width: 35px; height: 35px; opacity: 0.3;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; bottom: 15%; left: 10%; animation: float 6s ease-in-out infinite 2s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-dimples.png" alt="" style="width: 30px; height: 30px; opacity: 0.5;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; bottom: 25%; right: 12%; animation: float 9s ease-in-out infinite 0.5s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-chat.png" alt="" style="width: 45px; height: 45px; opacity: 0.4;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; top: 60%; left: 85%; animation: float 5s ease-in-out infinite 3s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-smirk.png" alt="" style="width: 25px; height: 25px; opacity: 0.6;" onerror="this.style.display='none';">
+            </div>
+            
+            <h3 style="color: #9b7cb8; font-size: 1.5rem; margin-bottom: 2rem; text-align: center; position: relative; z-index: 2;">How Appleberry Mental Health can support you at this stage:</h3>
+            <ul style="list-style: none; padding: 0; max-width: 700px; margin: 0 auto; position: relative; z-index: 2;">
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    One-on-One and Group Mental Health Coaching
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Emotional Intelligence & Leadership Development
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Coaching for Neurodiverse and High-Performing Employees
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    CPD-Accredited Training for Educators, HR, and Professionals
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Workshops on Neurodiversity and Inclusive Workplaces
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Custom training and employee engagement programs
+                </li>
+            </ul>
+            <div style="text-align: center; margin-top: 2.5rem;">
+                <p style="font-style: italic; color: #9b7cb8; margin-bottom: 1.5rem;">Because when people grow, organizations flourish.</p>
+                <a href="#contact" class="btn-primary">Foster Team Growth</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustaining Section -->
+    <section id="sustaining" class="section" style="position: relative;">
+        <div class="section-header">
+            <div class="path-line-container">
+                <svg width="100%" height="80" viewBox="0 0 1400 80" preserveAspectRatio="none">
+                    <path class="chapter-path-5" d="M0,40 L100,25 L200,55 L300,15 L400,45 L500,30 L600,60 L700,20 L800,50 L900,35 L1000,65 L1100,25 L1200,45 L1300,30 L1400,40" stroke="#9b7cb8" stroke-width="4" fill="none" stroke-dasharray="8,12" opacity="0.8"/>
+                </svg>
+            </div>
+            <p style="font-size: 0.9rem; color: #9b7cb8; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.1rem;">Chapter Five</p>
+            <h2>Sustaining the Safe Space</h2>
+            <p>Wellness isn't a moment — it's a culture you build every day.</p>
+        </div>
+        
+
+        
+        <div class="awareness-grid" style="display: grid; grid-template-columns: 1fr 300px; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto 4rem;">
+            <div class="awareness-text" style="text-align: left;">
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    True well-being doesn't end when the workshop does.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    It continues in every check-in, every team huddle, every quiet moment when someone feels safe enough to say, "I'm not okay."
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    At Appleberry Mental Health, we help organizations sustain their progress by designing systems that keep care alive.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    Through strategic advisory, assessments, and long-term planning, we make sure your mental health initiatives don't fade — they evolve.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    We measure what matters — not just attendance, but change.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.7; color: rgba(45, 45, 45, 0.7);">
+                    Because a safe space isn't built overnight; it's nurtured through awareness, accountability, and compassion that lasts.
+                </p>
+            </div>
+            <div style="text-align: center; position: relative; width: 300px; height: 300px;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-dimples.png" alt="Sustaining illustration" style="width: 200px; height: 200px; border-radius: 50%; box-shadow: 0 10px 40px rgba(155, 124, 184, 0.3); animation: float 6s ease-in-out infinite; position: absolute; top: 0; left: 0; z-index: 2;" onerror="this.style.display='none';">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-smile.png" alt="Support illustration" style="width: 180px; height: 180px; border-radius: 50%; box-shadow: 0 8px 30px rgba(95, 179, 212, 0.3); animation: float 6s ease-in-out infinite 1s; position: absolute; bottom: 0; right: 0; z-index: 1;" onerror="this.style.display='none';">
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, rgba(155, 124, 184, 0.05), rgba(95, 179, 212, 0.03)); border-radius: 20px; padding: 3rem; margin: 4rem 0; position: relative; overflow: hidden;">
+            <!-- Floating brand elements -->
+            <div class="floating-element" style="position: absolute; top: 10%; left: 5%; animation: float 8s ease-in-out infinite;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-smile.png" alt="" style="width: 40px; height: 40px; opacity: 0.4;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; top: 20%; right: 8%; animation: float 7s ease-in-out infinite 1s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-heart.png" alt="" style="width: 35px; height: 35px; opacity: 0.3;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; bottom: 15%; left: 10%; animation: float 6s ease-in-out infinite 2s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-dimples.png" alt="" style="width: 30px; height: 30px; opacity: 0.5;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; bottom: 25%; right: 12%; animation: float 9s ease-in-out infinite 0.5s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-chat.png" alt="" style="width: 45px; height: 45px; opacity: 0.4;" onerror="this.style.display='none';">
+            </div>
+            <div class="floating-element" style="position: absolute; top: 60%; left: 85%; animation: float 5s ease-in-out infinite 3s;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-smirk.png" alt="" style="width: 25px; height: 25px; opacity: 0.6;" onerror="this.style.display='none';">
+            </div>
+            
+            <h3 style="color: #9b7cb8; font-size: 1.5rem; margin-bottom: 2rem; text-align: center; position: relative; z-index: 2;">How Appleberry Mental Health can support you at this stage:</h3>
+            <ul style="list-style: none; padding: 0; max-width: 700px; margin: 0 auto; position: relative; z-index: 2;">
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Mental Health Strategy Design & Annual Roadmapping
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Organizational Wellness and Culture Assessments
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Program Impact Evaluation & Reporting
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Data Privacy & Ethical Integration in Wellness Programs
+                </li>
+                <li style="margin-bottom: 1rem; padding-left: 2rem; position: relative; color: rgba(45, 45, 45, 0.8);">
+                    <span style="position: absolute; left: 0; color: #5fb3d4;">•</span>
+                    Continuous Advisory Support
+                </li>
+            </ul>
+            <div style="text-align: center; margin-top: 2.5rem;">
+                <p style="font-style: italic; color: #9b7cb8; margin-bottom: 1.5rem;">Because sustaining a safe space means choosing care — every single day.</p>
+                <a href="#contact" class="btn-primary">Cultivate a Supportive Wellness Culture</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" style="position: relative;">
+        <div class="floating-element floating-1">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-smile.png" alt="" style="width: 50px; height: 50px; opacity: 0.6;" onerror="this.style.display='none';">
+        </div>
+        <div class="floating-element floating-2">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-heart.png" alt="" style="width: 70px; height: 70px; opacity: 0.5;" onerror="this.style.display='none';">
+        </div>
+        <div class="floating-element floating-3">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-dimples.png" alt="" style="width: 45px; height: 45px; opacity: 0.7;" onerror="this.style.display='none';">
+        </div>
+        <div class="floating-element floating-4">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-chat.png" alt="" style="width: 60px; height: 60px; opacity: 0.6;" onerror="this.style.display='none';">
+        </div>
+        <div class="floating-element floating-5">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-smirk.png" alt="" style="width: 55px; height: 55px; opacity: 0.5;" onerror="this.style.display='none';">
+        </div>
+        <div class="floating-element floating-6">
+            <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-smile.png" alt="" style="width: 65px; height: 65px; opacity: 0.8;" onerror="this.style.display='none';">
+        </div>
+        
+        <div class="section-header">
+            <div class="path-line-container">
+                <svg width="100%" height="80" viewBox="0 0 1400 80" preserveAspectRatio="none">
+                    <path class="chapter-path-1" d="M0,40 Q200,10 400,50 Q600,20 800,45 Q1000,15 1200,40 Q1300,60 1400,35" stroke="#5fb3d4" stroke-width="5" fill="none" stroke-dasharray="18,7" opacity="0.7"/>
+                </svg>
+            </div>
+            <p style="font-size: 0.9rem; color: #9b7cb8; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.1rem;">Epilogue</p>
+            <h2>Let's Talk</h2>
+            <p>Ready to write your team's wellness story?</p>
+        </div>
+        
+        <div class="awareness-grid" style="display: grid; grid-template-columns: 300px 1fr; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto 4rem;">
+            <div style="text-align: center; position: relative; width: 300px; height: 300px;">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-purple-dimples.png" alt="Contact illustration" style="width: 200px; height: 200px; border-radius: 50%; box-shadow: 0 10px 40px rgba(155, 124, 184, 0.3); animation: float 6s ease-in-out infinite; position: absolute; top: 0; left: 0; z-index: 2;" onerror="this.style.display='none';">
+                <img src="https://raw.githubusercontent.com/antondeey/businessassets-appleberry/main/face-cyan-smile.png" alt="Support illustration" style="width: 180px; height: 180px; border-radius: 50%; box-shadow: 0 8px 30px rgba(95, 179, 212, 0.3); animation: float 6s ease-in-out infinite 1s; position: absolute; bottom: 0; right: 0; z-index: 1;" onerror="this.style.display='none';">
+            </div>
+            <div class="awareness-text" style="text-align: left;">
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    Mental health isn't a destination—it's a path we walk every day. Some days are clear; others are hard. But no one should walk it alone.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(45, 45, 45, 0.8);">
+                    When an organization chooses to prioritize mental wellness, it does more than change policies. It changes lives. It creates a space where people can be truly human, where struggles are met with support, and everyone can grow.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.7; color: rgba(45, 45, 45, 0.7);">
+                    Wherever you are in your journey, your story of care continues with a single conversation.
+                </p>
+                <div style="display: flex; gap: 1.5rem; justify-content: flex-start; flex-wrap: wrap; margin-top: 2rem;">
+                    <a href="mailto:growth@appleberry.me?subject=Ready to Start Our Wellness Journey&body=Hi Appleberry Mental Health,%0D%0A%0D%0AWe're ready to begin our organization's wellness story. Please reach out to discuss how we can work together.%0D%0A%0D%0AThank you!" class="btn-primary">Schedule a Discussion</a>
+                    <a href="#awareness" class="btn-secondary">Explore Our Approach</a>
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: linear-gradient(135deg, rgba(155, 124, 184, 0.1), rgba(248, 248, 248, 1)); border-top: 1px solid rgba(0, 0, 0, 0.1); padding: 1.5rem 2rem 1rem; margin-top: 4rem;">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1.4rem; font-weight: 700; color: #9b7cb8; margin-bottom: 0.3rem;">Let's build a #SafeSpace4All</h3>
+            <p style="font-size: 0.9rem; color: rgba(45, 45, 45, 0.7); max-width: 450px; margin: 0 auto;">Together, we can create workplaces where mental wellness thrives and every person feels valued, supported, and heard.</p>
+        </div>
+        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 1rem 0;">
+            <!-- Phone -->
+            <a href="tel:+1234567890" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; background: linear-gradient(135deg, #5fb3d4, #9b7cb8); border-radius: 50%; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 2px 8px rgba(95, 179, 212, 0.3);" onmouseover="this.style.transform='translateY(-2px) scale(1.05)'; this.style.boxShadow='0 4px 15px rgba(95, 179, 212, 0.4)'" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 2px 8px rgba(95, 179, 212, 0.3)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+            </a>
+            
+            <!-- Email -->
+            <a href="mailto:growth@appleberry.me" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; background: linear-gradient(135deg, #9b7cb8, #5fb3d4); border-radius: 50%; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 2px 8px rgba(155, 124, 184, 0.3);" onmouseover="this.style.transform='translateY(-2px) scale(1.05)'; this.style.boxShadow='0 4px 15px rgba(155, 124, 184, 0.4)'" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 2px 8px rgba(155, 124, 184, 0.3)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+            </a>
+            
+            <!-- LinkedIn -->
+            <a href="#" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; background: linear-gradient(135deg, #9b7cb8, #5fb3d4); border-radius: 50%; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 2px 8px rgba(155, 124, 184, 0.3);" onmouseover="this.style.transform='translateY(-2px) scale(1.05)'; this.style.boxShadow='0 4px 15px rgba(155, 124, 184, 0.4)'" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 2px 8px rgba(155, 124, 184, 0.3)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+            </a>
+            
+            <!-- YouTube -->
+            <a href="#" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; background: linear-gradient(135deg, #5fb3d4, #9b7cb8); border-radius: 50%; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 2px 8px rgba(95, 179, 212, 0.3);" onmouseover="this.style.transform='translateY(-2px) scale(1.05)'; this.style.boxShadow='0 4px 15px rgba(95, 179, 212, 0.4)'" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 2px 8px rgba(95, 179, 212, 0.3)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+            </a>
+            
+            <!-- Facebook -->
+            <a href="#" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; background: linear-gradient(135deg, #9b7cb8, #5fb3d4); border-radius: 50%; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 2px 8px rgba(155, 124, 184, 0.3);" onmouseover="this.style.transform='translateY(-2px) scale(1.05)'; this.style.boxShadow='0 4px 15px rgba(155, 124, 184, 0.4)'" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 2px 8px rgba(155, 124, 184, 0.3)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+            </a>
+            
+            <!-- Instagram -->
+            <a href="#" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; background: linear-gradient(135deg, #5fb3d4, #9b7cb8); border-radius: 50%; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 2px 8px rgba(95, 179, 212, 0.3);" onmouseover="this.style.transform='translateY(-2px) scale(1.05)'; this.style.boxShadow='0 4px 15px rgba(95, 179, 212, 0.4)'" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 2px 8px rgba(95, 179, 212, 0.3)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+            
+            <!-- X (Twitter) -->
+            <a href="#" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; background: linear-gradient(135deg, #9b7cb8, #5fb3d4); border-radius: 50%; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 2px 8px rgba(155, 124, 184, 0.3);" onmouseover="this.style.transform='translateY(-2px) scale(1.05)'; this.style.boxShadow='0 4px 15px rgba(155, 124, 184, 0.4)'" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 2px 8px rgba(155, 124, 184, 0.3)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+            </a>
+            
+            <!-- Threads -->
+            <a href="#" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; background: linear-gradient(135deg, #5fb3d4, #9b7cb8); border-radius: 50%; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 2px 8px rgba(95, 179, 212, 0.3);" onmouseover="this.style.transform='translateY(-2px) scale(1.05)'; this.style.boxShadow='0 4px 15px rgba(95, 179, 212, 0.4)'" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 2px 8px rgba(95, 179, 212, 0.3)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                    <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.781 3.631 2.695 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.74-1.755-.365-.424-.84-.636-1.414-.636-.861 0-1.436.357-1.711.357-.3 0-.498-.262-.498-.357 0-.357.498-.714 1.12-.714 1.173 0 2.117.714 2.117 1.785 0 .357-.498 1.071-.498 1.428v.357c1.294.357 2.117 1.428 2.117 2.499 0 .714-.498 1.428-1.294 1.428-.498 0-.996-.357-1.294-.714-.3-.357-.498-.714-.498-1.071 0-.357.198-.714.498-1.071.3-.357.796-.714 1.294-.714.498 0 .996.357 1.294.714.3.357.498.714.498 1.071 0 .714-.498 1.428-1.294 1.428z"/>
+                </svg>
+            </a>
+            
+            <!-- TikTok -->
+            <a href="#" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; background: linear-gradient(135deg, #9b7cb8, #5fb3d4); border-radius: 50%; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 2px 8px rgba(155, 124, 184, 0.3);" onmouseover="this.style.transform='translateY(-2px) scale(1.05)'; this.style.boxShadow='0 4px 15px rgba(155, 124, 184, 0.4)'" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='0 2px 8px rgba(155, 124, 184, 0.3)'">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                </svg>
+            </a>
+        </div>
+        
+        <div style="text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(0, 0, 0, 0.1); color: rgba(45, 45, 45, 0.4);">
+            <p style="font-size: 0.8rem;">&copy; 2024 Appleberry Mental Health. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+
+
+        // Enhanced scroll animations
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.journey-card, .service-card, .form-group, .footer-section');
+            
+            elements.forEach((element, index) => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    // Add staggered animation delays
+                    element.style.animationDelay = `${index * 0.1}s`;
+                    
+                    // Different animation types based on position
+                    if (index % 4 === 0) {
+                        element.style.animation = 'slideInFromLeft 0.8s ease-out forwards';
+                    } else if (index % 4 === 1) {
+                        element.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                    } else if (index % 4 === 2) {
+                        element.style.animation = 'slideInFromRight 0.8s ease-out forwards';
+                    } else {
+                        element.style.animation = 'scaleIn 0.8s ease-out forwards';
+                    }
+                }
+            });
+        };
+
+        // Enhanced parallax effect for floating elements
+        const parallaxElements = document.querySelectorAll('.floating-element');
+        
+        const handleParallax = () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.8; // Increased from -0.5 for more visible effect
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = (index + 1) * 0.8; // Increased from 0.3 for more dramatic movement
+                const rotation = scrolled * 0.05 * (index + 1); // Add subtle rotation
+                element.style.transform = `translateY(${rate * speed}px) rotate(${rotation}deg)`;
+            });
+        };
+
+        // Header background on scroll
+        const handleHeaderScroll = () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
+            }
+        };
+
+        // Smooth reveal for text content and buttons - triggers as soon as elements appear
+        const revealText = () => {
+            const textElements = document.querySelectorAll('p, h3, li, .btn-primary, .btn-secondary, .cta-button');
+            
+            textElements.forEach((element, index) => {
+                const elementTop = element.getBoundingClientRect().top;
+                
+                // Changed from -100 to 50 so animation starts as soon as element appears
+                if (elementTop < window.innerHeight + 50) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                    element.style.transition = `all 0.6s ease ${index * 0.03}s`; // Reduced delay for faster sequence
+                }
+            });
+        };
+
+        // Initialize text elements and buttons for animation
+        document.querySelectorAll('p, h3, li, .btn-primary, .btn-secondary, .cta-button').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+        });
+
+        // Combine all scroll effects
+        window.addEventListener('scroll', () => {
+            animateOnScroll();
+            handleParallax();
+            handleHeaderScroll();
+            revealText();
+        });
+
+        // Animated text cycling
+        const animatedTextElement = document.getElementById('animatedText');
+        const words = ['Burnout', 'Turnover', 'Quiet Quitting', 'Absenteeism', 'Presenteeism', 'Brain Fog', 'Imposter Syndrome', 'Chronic Stress & Anxiety', 'Compassion Fatigue', 'Isolation & Loneliness', 'Digital Fatigue', 'Depression', 'Zoom Gloom'];
+        let currentWordIndex = 0;
+
+        function cycleWords() {
+            // Fade out current word
+            animatedTextElement.style.opacity = '0';
+            animatedTextElement.style.transform = 'translateY(-10px)';
+            
+            setTimeout(() => {
+                // Change to next word
+                currentWordIndex = (currentWordIndex + 1) % words.length;
+                animatedTextElement.textContent = words[currentWordIndex];
+                
+                // Fade in new word
+                animatedTextElement.style.opacity = '1';
+                animatedTextElement.style.transform = 'translateY(0)';
+            }, 250);
+        }
+
+        // Start the animation cycle
+        setInterval(cycleWords, 2000);
+
+        // Trigger animations on load
+        window.addEventListener('load', () => {
+            animateOnScroll();
+            revealText();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98d3633e01d0fed8',t:'MTc2MDIzODQ1My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
